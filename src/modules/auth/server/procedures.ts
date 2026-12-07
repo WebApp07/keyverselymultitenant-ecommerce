@@ -1,4 +1,4 @@
-import { loginSchema, registerSchema } from "@/modules/schemas";
+import { loginSchema, registerSchema } from "@/modules/products/server/schemas";
 import { baseProcedure, createTRPCRouter } from "@/trpc/init";
 import { TRPCError } from "@trpc/server";
 import { headers as getHeaders } from "next/headers";
