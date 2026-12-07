@@ -22,7 +22,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { registerSchema } from "@/modules/schemas";
+import { registerSchema } from "@/modules/products/server/schemas";
 
 const poppins = Poppins({
   subsets: ["latin"],

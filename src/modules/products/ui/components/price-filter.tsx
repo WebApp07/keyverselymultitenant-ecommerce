@@ -12,25 +12,28 @@ interface Props {
   onMaxPriceChange: (value: string) => void;
 }
 
+const sanitizePriceInput = (value: string) => {
+  const numericValue = value.replace(/[^0-9.]/g, "");
+  const [integerPart, ...decimalParts] = numericValue.split(".");
+
+  if (decimalParts.length === 0) return integerPart ?? "";
+
+  return `${integerPart ?? ""}.${decimalParts.join("").slice(0, 2)}`;
+};
+
 export const formatAsCurrency = (value: string) => {
-  const numericValue = value.replace(/[^0-9.]/g, ""); // "1222.22"
+  const sanitizedValue = sanitizePriceInput(value);
+  if (!sanitizedValue) return "";
 
-  const parts = numericValue.split("."); //["1222", "22"]
+  const [integerPart, decimalPart] = sanitizedValue.split(".");
 
-  const formattedValue =
-    parts[0] + (parts.length > 1 ? "." + parts[1]?.slice(0, 2) : "");
+  const formattedInteger = new Intl.NumberFormat("en-US").format(
+    Number(integerPart || "0"),
+  );
 
-  if (formattedValue) return "";
-
-  const numberValue = parseFloat(formattedValue);
-  if (isNaN(numberValue)) return "";
-
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2,
-  }).format(numberValue);
+  return decimalPart !== undefined
+    ? `$${formattedInteger}.${decimalPart}`
+    : `$${formattedInteger}`;
 };
 
 export const PriceFilter = ({
@@ -40,15 +43,11 @@ export const PriceFilter = ({
   onMaxPriceChange,
 }: Props) => {
   const handleMinPriceChange = (e: ChangeEvent<HTMLInputElement>) => {
-    // Get the raw input value and extract only numeric values
-    const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-    onMinPriceChange(numericValue);
+    onMinPriceChange(sanitizePriceInput(e.target.value));
   };
 
   const handleMaxPriceChange = (e: ChangeEvent<HTMLInputElement>) => {
-    // Get the raw input value and extract only numeric values
-    const numericValue = e.target.value.replace(/[^0-9.]/g, "");
-    onMaxPriceChange(numericValue);
+    onMaxPriceChange(sanitizePriceInput(e.target.value));
   };
 
   return (

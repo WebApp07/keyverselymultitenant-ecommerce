@@ -21,7 +21,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { loginSchema } from "@/modules/schemas";
+import { loginSchema } from "@/modules/products/server/schemas";
 
 const poppins = Poppins({
   subsets: ["latin"],
