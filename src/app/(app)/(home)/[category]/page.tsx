@@ -5,6 +5,7 @@ import { getQueryClient, trpc } from "@/trpc/server";
 import { SearchParams } from "nuqs";
 import { loadProductFilters } from "@/modules/products/hooks/searchParams";
 import { ProductListView } from "@/modules/products/ui/components/views/product-list-view";
+import { DEFAULT_LIMIT } from "@/constants";
 
 interface Props {
   params: Promise<{
@@ -20,10 +21,11 @@ const Page = async ({ params, searchParams }: Props) => {
   const filters = await loadProductFilters(searchParams);
 
   const queryClient = getQueryClient();
-  void queryClient.prefetchQuery(
-    trpc.products.getMany.queryOptions({
+  void queryClient.prefetchInfiniteQuery(
+    trpc.products.getMany.infiniteQueryOptions({
       category,
       ...filters,
+      limit: DEFAULT_LIMIT,
     }),
   );
 

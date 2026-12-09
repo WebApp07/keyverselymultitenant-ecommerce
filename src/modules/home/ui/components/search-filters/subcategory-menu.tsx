@@ -24,8 +24,8 @@ export const SubcategoryMenu = ({ category, isOpen, position }: Props) => {
     <div
       className="fixed z-100"
       style={{
-        top: position.top,
-        left: position.left,
+        top: "100%",
+        left: 0,
       }}
     >
       {/* Invisible bridge to maintain hover */}
